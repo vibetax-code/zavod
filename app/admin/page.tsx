@@ -163,7 +163,7 @@ export default async function Admin({
           );
         })}
         <span className="ml-auto pr-1 text-[9px] text-[#8a94a0]">
-          1440×900 без прокрутки · скролл внутри таблиц и списков
+          обновление каждые 60 с · источник: демо
         </span>
       </nav>
 
