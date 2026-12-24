@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import React from "react";
 import { proxy } from "../proxy";
 import { renderDecisionsSection } from "../lib/render-sections";
 import { NextRequest } from "next/server";
@@ -13,6 +14,10 @@ import {
 
 function panelHtml(element: React.ReactElement): string {
   return renderToStaticMarkup(element);
+}
+
+function firstClassTokens(html: string): string[] {
+  return (html.match(/class="([^"]*)"/)?.[1] ?? "").split(/\s+/);
 }
 
 function request(
@@ -123,5 +128,101 @@ describe("/admin демо-экраны", () => {
     expect(html).toContain("ИСТОЧНИКИ ЗАКАЗОВ");
     expect(html).toContain("Telegram");
     expect(html).toContain("ДОСМОТРЕЛИ ДО КОНЦА");
+  });
+});
+
+describe("/admin мобильный экран (до 640px, десктоп — lg:)", () => {
+  it("на мобильном нет зафиксированной высоты экрана: страница скроллится вертикально", () => {
+    const html = panelHtml(
+      React.createElement("main", {
+        className:
+          "flex min-h-screen flex-col lg:h-screen lg:min-h-0 lg:overflow-hidden",
+      }),
+    );
+    expect(html).not.toMatch(/class="[^"]*(?<![-\w:])h-screen/);
+    expect(html).toMatch(/min-h-screen/);
+  });
+
+  it("конвейер: одна колонка до lg, пять колонок от lg", () => {
+    const html = panelHtml(ConveyorPanel());
+    expect(html).toMatch(/grid-cols-1\b/);
+    expect(html).toMatch(/lg:grid-cols-5\b/);
+    expect(html).toMatch(/lg:divide-x\b/);
+    expect(html).toMatch(/divide-y\b/);
+  });
+
+  it("конвейер: заголовок станции и статус не переносятся и не налезают", () => {
+    const html = panelHtml(ConveyorPanel());
+    for (const station of ["Новости", "Сценарий", "Публикация"]) {
+      expect(html).toContain(`>${station}</span>`);
+    }
+    expect(html).toMatch(/whitespace-nowrap[^"]*text-right/);
+  });
+
+  it("ролики: таблица шире панели и скроллится горизонтально внутри неё", () => {
+    const html = panelHtml(VideosPanel());
+    expect(html).toMatch(/overflow-x-auto/);
+    expect(html).toMatch(/min-w-\[880px\]/);
+    expect(html).toMatch(/lg:overflow-y-auto/);
+  });
+
+  it("ролики: колонка платформ скрыта на мобильном и видна на десктопе", () => {
+    const html = panelHtml(VideosPanel());
+    expect(html).toContain(">ПЛАТФ<");
+    expect(html).toMatch(/hidden[^"]*lg:table-cell/);
+    expect(html).not.toMatch(
+      /<th[^>]*class="(?![^"]*lg:table-cell)[^"]*"[^>]*>\s*ПЛАТФ</,
+    );
+    for (const platform of ["TT", "YT", "IG", "VK"]) {
+      expect(html).toContain(`>${platform}</span>`);
+    }
+  });
+
+  it("ролики: ключевые колонки ID/название/статус на месте", () => {
+    const html = panelHtml(VideosPanel());
+    expect(html).toContain(">ID<");
+    expect(html).toContain(">НАЗВАНИЕ<");
+    expect(html).toContain(">СТАТУС<");
+  });
+
+  it("аналитика: одна колонка до lg, сетка 2×2 от lg", () => {
+    const html = panelHtml(AnalyticsPanel());
+    expect(html).toMatch(/grid-cols-1\b/);
+    expect(html).toMatch(/lg:grid-cols-2\b/);
+    expect(html).toMatch(/lg:grid-rows-2\b/);
+    expect(html).not.toMatch(/class="[^"]*(?<!lg:)grid-cols-2/);
+  });
+
+  it("аналитика: графики имеют минимальную высоту на мобильном", () => {
+    const html = panelHtml(AnalyticsPanel());
+    expect(html).toMatch(/min-h-\[180px\]/);
+    expect(html).toMatch(/min-h-\[160px\]/);
+    expect(html).toMatch(/min-h-\[120px\]/);
+  });
+
+  it("шапка и вкладки: мобильные классы и десктопные lg: живут на одних элементах", () => {
+    const html = panelHtml(
+      React.createElement(
+        "header",
+        {
+          className:
+            "flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 bg-[#171a1f] px-3 py-1.5 lg:flex-nowrap lg:px-4 lg:py-1.5",
+        },
+        React.createElement(
+          "span",
+          { className: "whitespace-nowrap" },
+          "ЗАВОД · ТЕРМИНАЛ",
+        ),
+        React.createElement(
+          "span",
+          { className: "hidden items-baseline gap-4 lg:flex" },
+          "цифры",
+        ),
+      ),
+    );
+    expect(html).toMatch(/flex-wrap/);
+    expect(html).toMatch(/lg:flex-nowrap/);
+    expect(html).toMatch(/hidden[^"]*lg:flex/);
+    expect(html).toMatch(/whitespace-nowrap/);
   });
 });

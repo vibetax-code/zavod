@@ -130,7 +130,7 @@ function WorkRow({
 
 export function ConveyorPanel() {
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded border border-[#c9ced6] bg-white">
+    <section className="flex min-h-0 flex-col overflow-hidden rounded border border-[#c9ced6] bg-white lg:h-full">
       <PanelHeader
         title="КОНВЕЙЕР"
         right={
@@ -140,25 +140,25 @@ export function ConveyorPanel() {
           </>
         }
       />
-      <div className="grid min-h-0 flex-1 grid-cols-5 divide-x divide-[#e4e7eb]">
+      <div className="grid min-h-0 grid-cols-1 gap-px divide-y divide-[#e4e7eb] lg:flex-1 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-y-0">
         {DEMO_STATIONS.map((station) => (
           <div key={station.name} className="flex min-h-0 flex-col">
-            <div className="flex items-center justify-between gap-1 border-b border-[#eef0f3] px-2 py-1.5">
-              <span className="flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#eef0f3] px-2 py-1.5">
+              <span className="flex min-w-0 items-center gap-1.5">
                 <span
-                  className={`inline-block size-2 rounded-full ${STATUS_DOT[station.status]}`}
+                  className={`inline-block size-2 shrink-0 rounded-full ${STATUS_DOT[station.status]}`}
                 />
-                <span className="text-[11px] font-bold text-[#14171a]">
+                <span className="whitespace-nowrap text-[11px] font-bold text-[#14171a]">
                   {station.name}
                 </span>
               </span>
               <span
-                className={`text-right text-[9px] font-bold ${STATUS_TEXT[station.status]}`}
+                className={`whitespace-nowrap text-right text-[9px] font-bold ${STATUS_TEXT[station.status]}`}
               >
                 {station.headline}
               </span>
             </div>
-            <div className="min-h-0 flex-1 divide-y divide-[#f2f4f6] overflow-y-auto">
+            <div className="min-h-0 divide-y divide-[#f2f4f6] lg:flex-1 lg:overflow-y-auto">
               {station.works.map((work) => (
                 <WorkRow
                   key={`${station.name}-${work.id}`}
@@ -187,7 +187,7 @@ export function ConveyorPanel() {
             </span>
           </span>
         ))}
-        <span className="ml-auto text-[9px] font-bold text-[#b96a00]">
+        <span className="whitespace-nowrap text-[9px] font-bold text-[#b96a00]">
           АНДОН: 2 ЗЕЛ · 2 ЖЁЛТ · 1 КРАС
         </span>
       </div>
@@ -272,7 +272,7 @@ function VideoRow({ video, zebra }: { video: Video; zebra: boolean }) {
       <td className="px-2 py-1">
         <RetentionSpark curve={video.curve} />
       </td>
-      <td className="px-2 py-1">
+      <td className="hidden px-2 py-1 lg:table-cell">
         <div className="flex gap-1">
           {video.platforms.map((p) => (
             <span
@@ -307,13 +307,13 @@ export function VideosPanel() {
   const best = DEMO_FORMATS[0];
   const worst = DEMO_FORMATS[DEMO_FORMATS.length - 1];
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded border border-[#c9ced6] bg-white">
+    <section className="flex min-h-0 flex-col overflow-hidden rounded border border-[#c9ced6] bg-white lg:h-full">
       <PanelHeader
         title="РОЛИКИ · ПОСЛЕДНИЕ"
         right={<span>ДЕМО · CSV · ФИЛЬТР: ВСЁ</span>}
       />
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <table className="w-full border-separate border-spacing-0 text-left">
+      <div className="min-h-0 overflow-x-auto overflow-y-hidden lg:flex-1 lg:overflow-y-auto">
+        <table className="w-full min-w-[880px] border-separate border-spacing-0 text-left">
           <thead className="sticky top-0 z-10">
             <tr className="bg-[#eef0f3] text-[8px] tracking-wider text-[#616c78]">
               {[
@@ -332,7 +332,9 @@ export function VideosPanel() {
               ].map((h) => (
                 <th
                   key={h}
-                  className="border-b border-[#d8dce2] px-2 py-1 font-semibold"
+                  className={`border-b border-[#d8dce2] px-2 py-1 font-semibold ${
+                    h === "ПЛАТФ" ? "hidden lg:table-cell" : ""
+                  }`}
                 >
                   {h}
                 </th>
@@ -346,8 +348,8 @@ export function VideosPanel() {
           </tbody>
         </table>
       </div>
-      <div className="flex shrink-0 items-center justify-between border-t border-[#d8dce2] bg-[#fafbfc] px-3 py-1.5 font-mono text-[10px]">
-        <span className="text-[#616c78]">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#d8dce2] bg-[#fafbfc] px-3 py-1.5 font-mono text-[10px]">
+        <span className="min-w-0 text-[#616c78]">
           ПОКАЗАНО {DEMO_VIDEOS.length} ИЗ {DEMO_VIDEOS_TOTAL} · СРЕДНИЙ ДОСМОТР{" "}
           {avg}% · ЛУЧШИЙ: {best.name.toUpperCase()} {best.retention}% · ХУДШИЙ:{" "}
           {worst.name.toUpperCase()} {worst.retention}%
@@ -415,19 +417,19 @@ export function AnalyticsPanel() {
   const maxSource = Math.max(...DEMO_SOURCES.map((s) => s.count));
   const maxDay = Math.max(...DEMO_DAYS.map((d) => d.count));
   return (
-    <section className="grid h-full min-h-0 grid-cols-2 grid-rows-2 gap-2">
+    <section className="grid grid-cols-1 gap-2 lg:h-full lg:min-h-0 lg:grid-cols-2 lg:grid-rows-2">
       <div className="flex min-h-0 flex-col overflow-hidden rounded border border-[#c9ced6] bg-[#fafbfc]">
         <PanelHeader
           title="ФОРМАТЫ · ДОСМОТР / ВЫПУСКИ"
           right={<span>ДЕМО</span>}
         />
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+        <div className="min-h-0 px-3 py-2 lg:flex-1 lg:overflow-y-auto">
           {DEMO_FORMATS.map((f) => (
             <div key={f.name} className="flex items-center gap-2 py-1">
               <span className="w-16 shrink-0 text-[10px] text-[#616c78]">
                 {f.name}
               </span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e9ecef]">
+              <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#e9ecef]">
                 <div
                   className={`h-full rounded-full ${f.retention < 40 ? "bg-[#c0392b]" : "bg-[#1a56db]"}`}
                   style={{ width: `${f.retention}%` }}
@@ -452,13 +454,13 @@ export function AnalyticsPanel() {
           title={`ИСТОЧНИКИ ЗАКАЗОВ · 7Д · ВСЕГО ${DEMO_SOURCES_TOTAL}`}
           right={<span>ДЕМО</span>}
         />
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+        <div className="min-h-0 px-3 py-2 lg:flex-1 lg:overflow-y-auto">
           {DEMO_SOURCES.map((s) => (
             <div key={s.name} className="flex items-center gap-2 py-1">
               <span className="w-24 shrink-0 text-[10px] text-[#616c78]">
                 {s.name}
               </span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e9ecef]">
+              <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#e9ecef]">
                 <div
                   className="h-full rounded-full bg-[#0f7b34]"
                   style={{ width: `${(s.count / maxSource) * 100}%` }}
@@ -480,8 +482,8 @@ export function AnalyticsPanel() {
           title={`УДЕРЖАНИЕ · СРЕДНЕЕ ПО ${DEMO_VIDEOS_TOTAL} РОЛИКАМ`}
           right={<span>ДЕМО</span>}
         />
-        <div className="flex min-h-0 flex-1 gap-2 p-2">
-          <div className="relative min-h-0 flex-1">
+        <div className="flex min-h-[180px] gap-2 p-2 lg:min-h-0 lg:flex-1">
+          <div className="relative min-h-[120px] min-w-0 flex-1 lg:min-h-0">
             <RetentionChart />
             <span className="absolute bottom-0 left-0 font-mono text-[8px] text-[#8a94a0]">
               0с
@@ -509,7 +511,7 @@ export function AnalyticsPanel() {
           title={`ПУБЛИКАЦИИ ПО ДНЯМ · ИТОГО ${DEMO_DAYS_TOTAL} (▲ +${DEMO_DAYS_DELTA})`}
           right={<span>ДЕМО</span>}
         />
-        <div className="flex min-h-0 flex-1 items-end gap-2 px-3 pb-4 pt-2">
+        <div className="flex min-h-[160px] items-end gap-2 px-3 pb-4 pt-2 lg:min-h-0 lg:flex-1">
           {DEMO_DAYS.map((d) => (
             <div
               key={d.day}
