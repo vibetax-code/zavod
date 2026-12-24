@@ -4,6 +4,16 @@ import { describe, expect, it } from "vitest";
 import { proxy } from "../proxy";
 import { renderDecisionsSection } from "../lib/render-sections";
 import { NextRequest } from "next/server";
+import { renderToStaticMarkup } from "react-dom/server";
+import {
+  AnalyticsPanel,
+  ConveyorPanel,
+  VideosPanel,
+} from "../lib/admin-panels";
+
+function panelHtml(element: React.ReactElement): string {
+  return renderToStaticMarkup(element);
+}
 
 function request(
   url: string,
@@ -56,20 +66,62 @@ describe("/admin доступ", () => {
     expect(response.status).toBe(401);
   });
 
-  it("с паролем в basic auth страница показывает первое решение", () => {
+  it("с паролем в basic auth страница отвечает, вкладка журнал неизвестна", () => {
     const password = adminPasswordFromDiskOrEnv();
     process.env.ADMIN_PASSWORD = password;
     const gate = proxy(
-      request("http://localhost:3000/admin", {
+      request("http://localhost:3000/admin?tab=journal", {
         authorization: basicAuthHeader(password),
       }),
     );
     expect(gate.status).toBe(200);
+  });
+
+  it("дом решений не тронут: рендер решений показывает первое решение", () => {
     const section = renderDecisionsSection();
     const match = section.match(
       /<ul[^>]*data-testid="decisions-list"[^>]*>([\s\S]*?)<\/ul>/,
     );
     expect(match).not.toBeNull();
     expect(match![1]).toMatch(/Истина живёт в docs/);
+  });
+});
+
+describe("/admin демо-экраны", () => {
+  it("каждая панель без базы несёт пометку ДЕМО", () => {
+    for (const html of [
+      panelHtml(ConveyorPanel()),
+      panelHtml(VideosPanel()),
+      panelHtml(AnalyticsPanel()),
+    ]) {
+      expect(html).toMatch(/ДЕМО/);
+    }
+  });
+
+  it("конвейер показывает все пять станций", () => {
+    const html = panelHtml(ConveyorPanel());
+    for (const station of [
+      "Новости",
+      "Сценарий",
+      "Озвучка",
+      "Сборка",
+      "Публикация",
+    ]) {
+      expect(html).toContain(station);
+    }
+  });
+
+  it("таблица роликов показывает ошибочную строку со словом и кодом", () => {
+    const html = panelHtml(VideosPanel());
+    expect(html).toContain("#47");
+    expect(html).toContain("ОШИБКА");
+    expect(html).toContain("повтор 4 мин");
+  });
+
+  it("аналитика показывает источники заказов и досмотр до конца", () => {
+    const html = panelHtml(AnalyticsPanel());
+    expect(html).toContain("ИСТОЧНИКИ ЗАКАЗОВ");
+    expect(html).toContain("Telegram");
+    expect(html).toContain("ДОСМОТРЕЛИ ДО КОНЦА");
   });
 });
