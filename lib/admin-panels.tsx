@@ -272,6 +272,18 @@ function VideoRow({ video, zebra }: { video: Video; zebra: boolean }) {
       <td className="px-2 py-1">
         <RetentionSpark curve={video.curve} />
       </td>
+      <td className="hidden px-2 py-1 lg:table-cell">
+        <div className="flex gap-1">
+          {video.platforms.map((p) => (
+            <span
+              key={p}
+              className="rounded-full border border-[#d8dce2] bg-[#eef0f3] px-1.5 text-[8px] font-bold text-[#14171a]"
+            >
+              {p}
+            </span>
+          ))}
+        </div>
+      </td>
       <td className="whitespace-nowrap px-2 py-1">
         {error ? (
           <span className="text-[9px] font-bold text-[#c0392b]">
@@ -315,11 +327,14 @@ export function VideosPanel() {
                 "ДОСМОТР ДО КОНЦА",
                 "%",
                 "УДЕРЖ",
+                "ПЛАТФ",
                 "СТАТУС",
               ].map((h) => (
                 <th
                   key={h}
-                  className="border-b border-[#d8dce2] px-2 py-1 font-semibold"
+                  className={`border-b border-[#d8dce2] px-2 py-1 font-semibold ${
+                    h === "ПЛАТФ" ? "hidden lg:table-cell" : ""
+                  }`}
                 >
                   {h}
                 </th>

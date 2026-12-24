@@ -166,9 +166,20 @@ describe("/admin мобильный экран (до 640px, десктоп — l
     expect(html).toMatch(/lg:overflow-y-auto/);
   });
 
-  it("ролики: платформы скрыты, ключевые колонки ID/название/статус на месте", () => {
+  it("ролики: колонка платформ скрыта на мобильном и видна на десктопе", () => {
     const html = panelHtml(VideosPanel());
-    expect(html).not.toContain(">ПЛАТФ<");
+    expect(html).toContain(">ПЛАТФ<");
+    expect(html).toMatch(/hidden[^"]*lg:table-cell/);
+    expect(html).not.toMatch(
+      /<th[^>]*class="(?![^"]*lg:table-cell)[^"]*"[^>]*>\s*ПЛАТФ</,
+    );
+    for (const platform of ["TT", "YT", "IG", "VK"]) {
+      expect(html).toContain(`>${platform}</span>`);
+    }
+  });
+
+  it("ролики: ключевые колонки ID/название/статус на месте", () => {
+    const html = panelHtml(VideosPanel());
     expect(html).toContain(">ID<");
     expect(html).toContain(">НАЗВАНИЕ<");
     expect(html).toContain(">СТАТУС<");
