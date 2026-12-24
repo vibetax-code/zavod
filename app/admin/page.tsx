@@ -104,15 +104,15 @@ export default async function Admin({
   const check = headerCheckStatus();
 
   return (
-    <main className="flex h-screen min-h-0 flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center gap-4 bg-[#171a1f] px-4 py-1.5">
-        <span className="font-mono text-[13px] font-bold tracking-wide text-[#ffb000]">
+    <main className="flex min-h-screen flex-col lg:h-screen lg:min-h-0 lg:overflow-hidden">
+      <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 bg-[#171a1f] px-3 py-1.5 lg:flex-nowrap lg:px-4 lg:py-1.5">
+        <span className="whitespace-nowrap font-mono text-[13px] font-bold tracking-wide text-[#ffb000]">
           ЗАВОД · ТЕРМИНАЛ
         </span>
-        <span className="rounded bg-[#ffb000]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#ffb000]">
+        <span className="whitespace-nowrap rounded bg-[#ffb000]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#ffb000]">
           ДЕМО-ДАННЫЕ
         </span>
-        <span className="hidden items-baseline gap-4 font-mono md:flex">
+        <span className="hidden items-baseline gap-4 font-mono lg:flex">
           <HeaderStat label="ОЧЕРЕДЬ" value={String(queuedCount())} />
           <HeaderStat label="В РАБОТЕ" value={String(runningCount())} />
           <HeaderStat label="РОЛИКИ" value={String(DEMO_VIDEOS.length)} />
@@ -131,21 +131,21 @@ export default async function Admin({
         <form action="/logout" method="post" className="ml-auto">
           <button
             type="submit"
-            className="rounded border border-[#3a4048] px-3 py-0.5 font-mono text-[10px] text-[#8a93a0] hover:border-[#8a93a0] hover:text-[#e6edf3]"
+            className="rounded border border-[#3a4048] px-3 py-1 font-mono text-[10px] text-[#8a93a0] hover:border-[#8a93a0] hover:text-[#e6edf3]"
           >
             ВЫЙТИ
           </button>
         </form>
       </header>
 
-      <nav className="flex shrink-0 items-center gap-1 border-b border-[#d8dce2] bg-white px-3 pt-1">
+      <nav className="flex shrink-0 flex-wrap items-center gap-1 border-b border-[#d8dce2] bg-white px-2 pt-1 lg:flex-nowrap lg:px-3">
         {TABS.map((t) => {
           const active = t.id === tab;
           return (
             <Link
               key={t.id}
               href={tabHref(t.id)}
-              className={`rounded-t px-3 py-1 text-[11px] font-semibold ${
+              className={`rounded-t px-2 py-1 text-[11px] font-semibold lg:px-3 ${
                 active
                   ? "border border-b-white border-[#d8dce2] bg-white text-[#14171a]"
                   : "text-[#616c78] hover:text-[#14171a]"
@@ -155,12 +155,12 @@ export default async function Admin({
             </Link>
           );
         })}
-        <span className="ml-auto pr-1 text-[9px] text-[#8a94a0]">
+        <span className="w-full whitespace-nowrap pb-1 pr-1 text-[9px] text-[#8a94a0] lg:ml-auto lg:w-auto lg:pb-0">
           обновление каждые 60 с · источник: демо
         </span>
       </nav>
 
-      <div className="min-h-0 flex-1 p-2">
+      <div className="min-w-0 flex-1 p-2 lg:min-h-0">
         {tab === "conveyor" && <ConveyorPanel />}
         {tab === "videos" && <VideosPanel />}
         {tab === "analytics" && <AnalyticsPanel />}
