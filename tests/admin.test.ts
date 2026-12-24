@@ -66,7 +66,7 @@ describe("/admin доступ", () => {
     expect(response.status).toBe(401);
   });
 
-  it("с паролем в basic auth страница вкладки журнал показывает первое решение", () => {
+  it("с паролем в basic auth страница отвечает, вкладка журнал неизвестна", () => {
     const password = adminPasswordFromDiskOrEnv();
     process.env.ADMIN_PASSWORD = password;
     const gate = proxy(
@@ -75,6 +75,9 @@ describe("/admin доступ", () => {
       }),
     );
     expect(gate.status).toBe(200);
+  });
+
+  it("дом решений не тронут: рендер решений показывает первое решение", () => {
     const section = renderDecisionsSection();
     const match = section.match(
       /<ul[^>]*data-testid="decisions-list"[^>]*>([\s\S]*?)<\/ul>/,

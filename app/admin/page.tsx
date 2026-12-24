@@ -1,10 +1,4 @@
 import Link from "next/link";
-import {
-  renderCheckSection,
-  renderDecisionsSection,
-  renderJournalSection,
-  renderReadmeSection,
-} from "@/lib/render-admin";
 import { AnalyticsPanel, ConveyorPanel, VideosPanel } from "@/lib/admin-panels";
 import { DEMO_DAYS_TOTAL, DEMO_STATIONS, DEMO_VIDEOS } from "@/lib/demo-data";
 import { readCheckResult } from "@/lib/docs";
@@ -15,7 +9,6 @@ const TABS = [
   { id: "conveyor", label: "Конвейер" },
   { id: "videos", label: "Ролики" },
   { id: "analytics", label: "Аналитика" },
-  { id: "journal", label: "Журнал" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -171,28 +164,6 @@ export default async function Admin({
         {tab === "conveyor" && <ConveyorPanel />}
         {tab === "videos" && <VideosPanel />}
         {tab === "analytics" && <AnalyticsPanel />}
-        {tab === "journal" && (
-          <div className="h-full min-h-0 overflow-y-auto rounded border border-[#c9ced6] bg-white p-4">
-            <div className="max-w-3xl space-y-8 text-sm [&_a]:underline [&_code]:bg-zinc-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.9em]">
-              <section
-                className="max-w-none"
-                dangerouslySetInnerHTML={{ __html: renderCheckSection() }}
-              />
-              <section
-                className="max-w-none [&_li]:py-0.5 [&_ul]:list-disc [&_ul]:pl-5"
-                dangerouslySetInnerHTML={{ __html: renderDecisionsSection() }}
-              />
-              <section
-                className="max-w-none"
-                dangerouslySetInnerHTML={{ __html: renderReadmeSection() }}
-              />
-              <section
-                className="max-w-none space-y-4 [&_h3.decision]:font-semibold"
-                dangerouslySetInnerHTML={{ __html: renderJournalSection() }}
-              />
-            </div>
-          </div>
-        )}
       </div>
     </main>
   );
