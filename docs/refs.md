@@ -22,6 +22,14 @@
 - [Linear](https://linear.app) — исполнитель в правом краю строки задачи, без отрыва от работы.
 - [Toyota production board](https://global.toyota/en/company/vision-and-philosophy/production-system/) — производственная доска цеха: именной магнит ответственного на карточке задания, ответственность живёт на самой карточке.
 
+## Список решений в админке
+
+- [GitHub — список коммитов](https://github.com/eugeneshilow/spec-driven-company/commits/main) — плоский список «дата · автор · название» в панели: одна строка на запись, новые сверху, детали по клику.
+- [Jira — History changelog](https://www.atlassian.com/software/jira) — у каждой записи времени видно, кто, когда и что решил.
+- [Сменная сводка цеха](https://global.toyota/en/company/vision-and-philosophy/production-system/) — доска, где копятся сводки смен; механика другая — решения копятся годами, не смену.
+
+Общее у сильных: история решений — один плотный список «когда · кто · что», новые сверху, без вложенных карточек и фильтров там, где записей десятки.
+
 ## Инструменты и репозиторий
 
 - [Git — gitattributes](https://git-scm.com/docs/gitattributes) — как git решает концы строк: `* text=auto eol=lf` в `.gitattributes` навязывает LF всем клонам, локальные настройки машин перестают решать.
