@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   AnalyticsPanel,
   ConveyorPanel,
+  DecisionsPanel,
   VideosPanel,
 } from "../lib/admin-panels";
 
@@ -82,6 +83,18 @@ describe("/admin доступ", () => {
     expect(gate.status).toBe(200);
   });
 
+  it("четыре вкладки, «Решения» четвёртая; journal и decisions различимы", () => {
+    const source = readFileSync(
+      join(process.cwd(), "app", "admin", "page.tsx"),
+      "utf8",
+    );
+    const tabIds = [...source.matchAll(/id: "(\w+)"/g)].map((m) => m[1]);
+    expect(tabIds).toEqual(["conveyor", "videos", "analytics", "decisions"]);
+    const decisionsPanel = panelHtml(DecisionsPanel());
+    expect(decisionsPanel).toMatch(/decision-row/);
+    expect(decisionsPanel).not.toContain("tab=journal");
+  });
+
   it("дом решений не тронут: рендер решений показывает первое решение", () => {
     const section = renderDecisionsSection();
     const match = section.match(
@@ -143,6 +156,27 @@ describe("/admin демо-экраны", () => {
     expect(html).toContain("ИСТОЧНИКИ ЗАКАЗОВ");
     expect(html).toContain("Telegram");
     expect(html).toContain("ДОСМОТРЕЛИ ДО КОНЦА");
+  });
+
+  it("решения: строка на решение — дата, автор, название из журнала", () => {
+    const html = panelHtml(DecisionsPanel());
+    expect(html).toContain('data-testid="decision-row"');
+    expect(html).toContain("2026-12-28 00:43");
+    expect(html).toContain("RUFP-default (SOL)");
+    expect(html).toContain("Список решений — четвёртая вкладка на /admin");
+    const rows = html.match(/data-testid="decision-row"/g) ?? [];
+    expect(rows.length).toBe(6);
+    expect(html.indexOf("2026-12-28 00:43")).toBeLessThan(
+      html.indexOf("2026-12-27 23:32"),
+    );
+  });
+
+  it("решения: источник журнал, не демо-база, список скроллится внутри панели", () => {
+    const html = panelHtml(DecisionsPanel());
+    expect(html).toContain("docs/journal.md");
+    expect(html).not.toMatch(/ДЕМО/);
+    expect(html).toMatch(/lg:overflow-y-auto/);
+    expect(html).toMatch(/divide-y/);
   });
 });
 

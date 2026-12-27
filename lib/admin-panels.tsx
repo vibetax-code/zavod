@@ -14,6 +14,7 @@ import {
   type Video,
   type WorkStatus,
 } from "./demo-data";
+import { readDecisions } from "./docs";
 
 const STATUS_DOT: Record<WorkStatus, string> = {
   queued: "bg-[#8a94a0]",
@@ -563,6 +564,47 @@ export function AnalyticsPanel() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function DecisionsPanel() {
+  const decisions = readDecisions();
+  return (
+    <section className="flex min-h-0 flex-col overflow-hidden rounded border border-[#c9ced6] bg-white lg:h-full">
+      <PanelHeader
+        title="РЕШЕНИЯ · ИЗ DOCS/JOURNAL.MD"
+        right={<span>{decisions.length} ЗАП.</span>}
+      />
+      <div className="min-h-0 divide-y divide-[#f2f4f6] lg:flex-1 lg:overflow-y-auto">
+        {decisions.length === 0 ? (
+          <div className="px-3 py-2 text-[11px] text-[#616c78]">
+            Решений пока нет.
+          </div>
+        ) : (
+          decisions.map((decision) => (
+            <div
+              key={`${decision.date}-${decision.name}`}
+              data-testid="decision-row"
+              className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-3 py-1.5 text-[11px]"
+            >
+              <span className="whitespace-nowrap font-mono text-[10px] text-[#616c78]">
+                {decision.date}
+              </span>
+              <span className="whitespace-nowrap font-medium text-[#14171a]">
+                {decision.author}
+              </span>
+              <span className="min-w-0 text-[#14171a]">{decision.name}</span>
+            </div>
+          ))
+        )}
+      </div>
+      <div className="flex shrink-0 items-center justify-between border-t border-[#d8dce2] bg-[#fafbfc] px-3 py-1.5 text-[9px] text-[#8a94a0]">
+        <span className="min-w-0">
+          источник: docs/journal.md · новые сверху
+        </span>
+        <span>РЕШЕНИЯ</span>
       </div>
     </section>
   );

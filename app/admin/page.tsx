@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { AnalyticsPanel, ConveyorPanel, VideosPanel } from "@/lib/admin-panels";
+import {
+  AnalyticsPanel,
+  ConveyorPanel,
+  DecisionsPanel,
+  VideosPanel,
+} from "@/lib/admin-panels";
 import { DEMO_DAYS_TOTAL, DEMO_STATIONS, DEMO_VIDEOS } from "@/lib/demo-data";
 import { readCheckResult } from "@/lib/docs";
 
@@ -9,6 +14,7 @@ const TABS = [
   { id: "conveyor", label: "Конвейер" },
   { id: "videos", label: "Ролики" },
   { id: "analytics", label: "Аналитика" },
+  { id: "decisions", label: "Решения" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -164,6 +170,7 @@ export default async function Admin({
         {tab === "conveyor" && <ConveyorPanel />}
         {tab === "videos" && <VideosPanel />}
         {tab === "analytics" && <AnalyticsPanel />}
+        {tab === "decisions" && <DecisionsPanel />}
       </div>
     </main>
   );
