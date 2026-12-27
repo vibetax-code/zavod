@@ -73,6 +73,33 @@ function Legend() {
   );
 }
 
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function AssigneeChip({ name }: { name?: string }) {
+  if (!name) {
+    return (
+      <span className="font-mono text-[9px] text-[#8a94a0]" title="">
+        —
+      </span>
+    );
+  }
+  return (
+    <span
+      title={name}
+      className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#c9ced6] bg-[#eef0f3] font-mono text-[7px] font-bold text-[#616c78]"
+    >
+      {initials(name)}
+    </span>
+  );
+}
+
 function WorkRow({
   id,
   title,
@@ -80,6 +107,7 @@ function WorkRow({
   stage,
   minutes,
   progress,
+  assignee,
 }: {
   id: number;
   title: string;
@@ -87,6 +115,7 @@ function WorkRow({
   stage: string;
   minutes: number;
   progress?: number;
+  assignee?: string;
 }) {
   const dim = status === "queued" ? "opacity-70" : "";
   return (
@@ -124,6 +153,10 @@ function WorkRow({
           </div>
         )}
       </div>
+      <div className="flex shrink-0 flex-col items-center gap-1">
+        <span className="text-[7px] tracking-wider text-[#8a94a0]">ИСП</span>
+        <AssigneeChip name={assignee} />
+      </div>
     </div>
   );
 }
@@ -136,6 +169,7 @@ export function ConveyorPanel() {
         right={
           <>
             <Legend />
+            <span className="font-bold text-[#14171a]">ОТВЕТСТВЕННЫЙ</span>
             <span>ДЕМО</span>
           </>
         }
@@ -168,6 +202,7 @@ export function ConveyorPanel() {
                   stage={work.stage}
                   minutes={work.minutes}
                   progress={work.progress}
+                  assignee={work.assignee}
                 />
               ))}
             </div>
