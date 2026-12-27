@@ -116,6 +116,21 @@ describe("/admin демо-экраны", () => {
     }
   });
 
+  it("конвейер: колонка Ответственный видна, у каждой работы чип с инициалами и полным именем в подсказке", () => {
+    const html = panelHtml(ConveyorPanel());
+    expect(html).toContain(">ОТВЕТСТВЕННЫЙ<");
+    expect(html).toContain(">ИСП<");
+    expect(html).toContain('title="Анна Ветрова"');
+    expect(html).toContain(">МК</span>");
+    expect(html).toContain(">ДС</span>");
+    expect(html).toContain(">АВ</span>");
+    expect(html).toContain(">ПГ</span>");
+    expect(html).toContain(">ИЛ</span>");
+    expect(html).toContain(">—</span>");
+    const chips = html.match(/title="[^"]+"/g) ?? [];
+    expect(chips.length).toBeGreaterThanOrEqual(8);
+  });
+
   it("таблица роликов показывает ошибочную строку со словом и кодом", () => {
     const html = panelHtml(VideosPanel());
     expect(html).toContain("#47");

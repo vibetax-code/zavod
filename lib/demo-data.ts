@@ -8,6 +8,7 @@ export type Work = {
   minutes: number;
   progress?: number;
   source?: string;
+  assignee?: string;
 };
 
 export type Station = {
@@ -65,6 +66,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "queued",
         stage: "в очереди · RSS",
         minutes: 0,
+        assignee: "Марина Кольцова",
       },
       {
         id: 52,
@@ -72,6 +74,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "queued",
         stage: "в очереди · RSS",
         minutes: 0,
+        assignee: "Дмитрий Соколов",
       },
       {
         id: 53,
@@ -94,6 +97,7 @@ export const DEMO_STATIONS: Station[] = [
         stage: "пишется",
         minutes: 3,
         progress: 40,
+        assignee: "Анна Ветрова",
       },
       {
         id: 51,
@@ -101,6 +105,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "queued",
         stage: "ждёт сценария",
         minutes: 0,
+        assignee: "Марина Кольцова",
       },
       {
         id: 52,
@@ -108,6 +113,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "queued",
         stage: "ждёт сценария",
         minutes: 0,
+        assignee: "Дмитрий Соколов",
       },
     ],
   },
@@ -122,6 +128,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "queued",
         stage: "след. задача — из СЦЕНАРИЯ · ~ через 4 мин",
         minutes: 0,
+        assignee: "Пётр Гаврилов",
       },
     ],
   },
@@ -137,6 +144,7 @@ export const DEMO_STATIONS: Station[] = [
         stage: "склейка",
         minutes: 2,
         progress: 60,
+        assignee: "Игорь Ланской",
       },
     ],
   },
@@ -151,6 +159,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "error",
         stage: "TikTok 429 · повтор 4 мин",
         minutes: 0,
+        assignee: "Пётр Гаврилов",
       },
       {
         id: 48,
@@ -158,6 +167,7 @@ export const DEMO_STATIONS: Station[] = [
         status: "done",
         stage: "опубликован 12:31 · TT+YT",
         minutes: 0,
+        assignee: "Игорь Ланской",
       },
     ],
   },
